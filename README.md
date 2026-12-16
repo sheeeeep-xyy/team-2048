@@ -59,3 +59,9 @@ node 原生 `assert`，不装任何 npm 包。当前 **23 项测试全部通过*
 2. **撤销深度 10**：`game.js` 中 `HISTORY_LIMIT = 10`，仅保留最近 10 次有效移动的快照，更早的步骤无法回退；无效移动不入栈，新游戏清空历史。
 3. **动画期输入丢弃**：每次有效移动有约 130ms 的滑动动画窗口，期间的方向键/滑动输入**直接丢弃、不排队**（覆层显示时则只响应覆层按钮）。快速连招可能感觉「丢步」，这是防止动画错乱的有意取舍。
 4. **viewport `maximum-scale=1` 的无障碍权衡**：`index.html` 设置了 `maximum-scale=1` 禁止双指缩放，目的是防止手机滑动操作时误触页面缩放、保证手势稳定；代价是低视力用户无法放大页面文字，属于「游戏可操作性优先」的取舍。若更看重无障碍，可去掉该限制（滑动防误触仍由 `touch-action: none` 与 `preventDefault` 兜底）。
+
+## 仓库说明
+
+- 本目录是 git 仓库（分支 `main`）：交付提交 `0594f87`（7 文件 / 1425 行），本「仓库说明」小节为评审后补充的文档提交。`git log --oneline` 看历史，`git status` 应为干净。
+- 零依赖、无构建产物、无 node_modules：clone 下来双击 `index.html` 即玩。
+- 推 GitHub（甲方已有账号）：GitHub 建空仓库后 `git remote add origin <仓库URL> && git push -u origin main`；认证（PAT/SSH）由编排层后续配置，本仓库尚未推送。
