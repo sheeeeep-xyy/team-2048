@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf6ef">
+  <title>2048 · 手机版</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1 class="logo">2048</h1>
+      <div class="scores">
+        <div class="score-box" id="score-box">
+          <span class="score-label">当前分</span>
+          <span class="score-value" id="score">0</span>
+        </div>
+        <div class="score-box">
+          <span class="score-label">最高分</span>
+          <span class="score-value" id="best">0</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <button type="button" id="btn-new" class="btn btn-primary">新游戏</button>
+      <button type="button" id="btn-undo" class="btn" disabled>撤销</button>
+    </div>
+
+    <div id="board-wrap">
+      <div id="grid" aria-hidden="true"></div>
+      <div id="tiles"></div>
+      <div id="overlay" hidden>
+        <div class="overlay-card">
+          <div class="overlay-title" id="overlay-title"></div>
+          <div class="overlay-sub" id="overlay-sub"></div>
+          <div class="overlay-actions" id="overlay-actions"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>📱 滑动屏幕移动方块 · ⌨️ 方向键 / WASD 移动</p>
+      <p class="hint-sub">Z 撤销 · N 新游戏 · 合成 2048 获胜</p>
+    </footer>
+  </div>
+
+  <!-- 普通 script（非 module），保证 file:// 双击打开可用；顺序：先逻辑后 UI -->
+  <script src="game.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
